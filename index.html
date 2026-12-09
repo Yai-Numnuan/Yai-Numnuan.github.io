@@ -228,9 +228,10 @@ img{display:block}
 .btn-line:hover{border-color:var(--muted)}
 
 /* field */
-.field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-@media (min-width:900px){.field{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}}
-.field .ph{border-radius:8px}
+/* a row that is not full sits in the centre */
+.field{--cols:3;--gap:6px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
+@media (min-width:900px){.field{--cols:5;--gap:8px}}
+.field .ph{border-radius:8px;flex:0 0 auto;width:calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - .02px)}
 
 /* credentials */
 .cred{display:grid;gap:28px}
@@ -487,7 +488,7 @@ img{display:block}
   .contact{break-inside:avoid;break-before:auto}
   img{break-inside:avoid}
   /* field photos: 4 to a row, so the whole set fits on one page with its heading */
-  .field{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .field{--cols:4}
   /* each main section starts on a fresh page, so no heading is left alone at the foot of a page */
   #lectures,#courses,#credentials{break-before:page}
   /* short sections move as one piece when they don't fit the rest of a page */
