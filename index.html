@@ -512,10 +512,10 @@ img{display:block}
   /* client logos: 6 to a row, so the section fits on one page */
   .logos{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
   .logo{grid-template-rows:minmax(76px,1fr) auto}
-  .logo.pea{grid-column:span 1}
-  .logo.pea .logo-mark{min-height:120px}
-  .logo.pea .logo-mark img{max-height:110px}
-  .logo.pea .logo-mark{padding:8px 6px}
+  /* PEA tile is one ordinary cell in print, like the other organisations */
+  .logo.pea{grid-column:span 1;grid-row:span 1}
+  .logo.pea .logo-mark{min-height:0;padding:8px 6px}
+  .logo.pea .logo-mark img{max-height:70px}
   .logo.pea .logo-cap{font-size:10.5px;padding:6px 4px 8px}
   .logo.pea .logo-cap .bp{white-space:nowrap}
   /* contact block is compact so it can share the last page */
